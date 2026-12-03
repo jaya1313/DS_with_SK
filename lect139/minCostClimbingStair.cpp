@@ -21,4 +21,7 @@ int minCostClimbingStair(vector<int> &nums){
 
 int main(){
 
+    vector<int> nums = {1,100,1,1,1};
+    cout << minCostClimbingStair(nums);
+    return 0;
 }
