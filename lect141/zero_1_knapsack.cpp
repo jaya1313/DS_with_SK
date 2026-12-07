@@ -7,8 +7,20 @@ using namespace std;
 // dp- memoization
 // dp - tabulation
 
-int Dp_recursion(){
+double knapsack01_rec(vector<vector<int>> &items, int W, int n, vector<vector<int>> &dp){
+      if(n == 0 || W == 0) return 0;
 
+      int val = items[n-1][0];
+      int wt = items[n-1][1];  
+
+      if(wt <= W){
+         int include = val + knapsack01_rec(items, W-wt, n-1, dp);
+         int exclude = knapsack01_rec(items, W, n-1, dp);
+         return dp[n][W] = max(include, exclude);
+      }
+      else{
+        return dp[n][W] = knapsack01_rec(items,W, n-1, dp);
+      }
 }
 
 int main(){
