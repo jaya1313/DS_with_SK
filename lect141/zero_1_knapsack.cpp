@@ -52,7 +52,9 @@ double knapsack01_dpTabulation(vector<vector<int>>& items, int W){
           int wt = items[i-1][1];
 
           if(wt <= j){
-            
+            dp[i][j] = max(val + dp[i-1][j-wt], dp[i-1][j]);
+          }else{
+            dp[i][j] = dp[i-1][j];
           }
         }
      }
