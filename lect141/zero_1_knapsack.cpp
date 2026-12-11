@@ -41,6 +41,25 @@ double knapsack01_dpMemoization(vector<vector<int>>& items, int W,int n, vector<
       }
 }
 
+// tabulation - dp
+double knapsack01_dpTabulation(vector<vector<int>>& items, int W){
+     int n = items.size();
+     vector<vector<int>> dp(n+1, vector<int> (W+1, 0));
+
+     for(int i=1; i<=n; i++){  // i items
+        for(int j=1; j<=n; j++){  // j capacity knapsack
+          int val = items[i-1][0];
+          int wt = items[i-1][1];
+
+          if(wt <= j){
+            
+          }
+        }
+     }
+
+}
+
+
 int main(){
     vector<vector<int>> items={
         {20, 2},
